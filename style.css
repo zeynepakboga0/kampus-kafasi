@@ -1310,3 +1310,473 @@ margin-bottom: 6px; white-space: normal;}
   #mobile-nav-strip { display: none; }
   .hamburger { display: none; }
 }
+
+/* ════════════════════════════════════════════════════════════
+   AÇIK / KOYU MOD  (html[data-theme="light"] = açık mod; varsayılan koyu)
+   ════════════════════════════════════════════════════════════ */
+:root { --text-soft: rgba(255,255,255,.55); }
+
+/* Tema anahtarı */
+.theme-toggle {
+  width: 38px; height: 38px; border-radius: 50%; cursor: pointer; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  color: rgba(255,255,255,.7); background: rgba(255,255,255,.05); border: 1px solid var(--bd);
+  transition: transform .12s ease-out, background .2s, color .2s, border-color .2s;
+}
+.theme-toggle:hover { color: var(--cl); border-color: rgba(45,216,240,.4); }
+.theme-toggle:active { transform: scale(.92); }
+.theme-toggle .ic-moon { display: none; }
+html[data-theme="light"] .theme-toggle .ic-moon { display: block; }
+html[data-theme="light"] .theme-toggle .ic-sun { display: none; }
+html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
+  transition: background-color .35s ease, color .35s ease, border-color .35s ease, box-shadow .35s ease !important;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --cl: #087a80; --cm: #066c71; --cd: #0a555a; --cg: rgba(8,122,128,.12);
+  --black: #e9f2f6; --dark: #ffffff; --mid: #eaf1f5; --card: #ffffff;
+  --bd: rgba(11,38,52,.12); --muted: #435a69; --white: #0a2230;
+  --text-soft: #34495a;
+}
+html[data-theme="light"] body {
+  background-image:
+    none;
+}
+html[data-theme="light"] ::-webkit-scrollbar-track { background: #e3edf3; }
+
+/* Tema anahtarı */
+html[data-theme="light"] .theme-toggle { color: #0b1a28; background: rgba(11,26,40,.05); }
+
+/* Yükleme ekranı */
+html[data-theme="light"] .loader-title,
+html[data-theme="light"] .page-title,
+html[data-theme="light"] .iletisim-gradient { background-image: linear-gradient(135deg, #087a80 0%, #0a2230 50%, #087a80 100%); }
+html[data-theme="light"] .loader-sub { color: rgba(11,26,40,.5); }
+html[data-theme="light"] .loader-glow { background: radial-gradient(circle, rgba(10,165,171,.16) 0%, transparent 70%); }
+
+/* Nav + menü */
+html[data-theme="light"] #nav { background: rgba(243,248,251,.82); }
+html[data-theme="light"] #nav.scrolled { background: rgba(243,248,251,.96) !important; box-shadow: 0 4px 24px rgba(11,30,48,.1); }
+html[data-theme="light"] .nav-links a { color: rgba(11,26,40,.62); }
+html[data-theme="light"] .nav-game-btn { background: rgba(10,165,171,.1); border-color: rgba(10,165,171,.35); }
+html[data-theme="light"] #drawer-overlay { background: rgba(11,30,48,.4); }
+html[data-theme="light"] .drawer-link { color: rgba(11,26,40,.72); }
+html[data-theme="light"] #mobile-nav-strip { background: rgba(243,248,251,.96); }
+html[data-theme="light"] .mn-link { color: rgba(11,26,40,.55); }
+
+/* Cyan dolgulu butonlar: parlak marka rengi + koyu yazı */
+html[data-theme="light"] .btn-primary,
+html[data-theme="light"] .btn-events-page,
+html[data-theme="light"] .btn-sponsor-primary { background: linear-gradient(135deg,#2DDDD4,#1BBAB2); color: #04222a; box-shadow: 0 6px 22px rgba(10,165,171,.28); }
+html[data-theme="light"] .drawer-ig,
+html[data-theme="light"] .board-avatar,
+html[data-theme="light"] .admin-avatar { color: #04222a; }
+html[data-theme="light"] .btn-outline { border-color: rgba(10,165,171,.45); }
+html[data-theme="light"] .btn-outline:hover { background: rgba(10,165,171,.1); }
+
+/* Bölüm zeminleri */
+html[data-theme="light"] #who { background: rgba(243,248,251,.85); }
+html[data-theme="light"] #events { background: rgba(234,242,247,.85); }
+html[data-theme="light"] #contact { background: rgba(255,255,255,.85); }
+html[data-theme="light"] #counters { background: rgba(234,242,247,.9); }
+html[data-theme="light"] .page-hero { background: rgba(243,248,251,.95); }
+html[data-theme="light"] footer { background: #eaf2f7; }
+html[data-theme="light"] .footer-brand p { color: rgba(11,26,40,.6); }
+html[data-theme="light"] .footer-col a { color: rgba(11,26,40,.65); }
+html[data-theme="light"] .footer-col a:hover { color: var(--cd); }
+html[data-theme="light"] .footer-bottom { color: rgba(11,26,40,.5); }
+
+/* Hero */
+html[data-theme="light"] .hero-sub, html[data-theme="light"] .page-subtitle { color: var(--text-soft); }
+html[data-theme="light"] .htd-static { background-image: linear-gradient(100deg, #0a2230 0%, #0a4a52 55%, #087a80 100%); }
+html[data-theme="light"] .htd-word { background-image: linear-gradient(120deg, #0a2230 0%, #087a80 100%); }
+html[data-theme="light"] .htd-chip { background: rgba(10,165,171,.09); border-color: rgba(10,165,171,.38); box-shadow: 0 10px 36px -14px rgba(10,165,171,.45); }
+html[data-theme="light"] .hero-eyebrow, html[data-theme="light"] .page-eyebrow { background: rgba(10,165,171,.09); border-color: rgba(10,165,171,.35); }
+html[data-theme="light"] .hero-stats { background: rgba(255,255,255,.7); }
+html[data-theme="light"] .stat-lbl, html[data-theme="light"] .counter-lbl { color: var(--muted); }
+html[data-theme="light"] .hero-grid-bg, html[data-theme="light"] .page-hero-grid { opacity: .045; }
+html[data-theme="light"] .hero-logo-img { box-shadow: 0 30px 80px rgba(10,120,140,.25), 0 0 0 1px rgba(11,30,48,.08); }
+html[data-theme="light"] .logo-glow-bg { background: radial-gradient(circle, rgba(10,165,171,.2), transparent 65%); }
+
+/* Kartlar */
+html[data-theme="light"] .who-card p, html[data-theme="light"] .contact-intro,
+html[data-theme="light"] .sponsor-card p, html[data-theme="light"] .sponsor-modal-sub,
+html[data-theme="light"] .sponsor-cta p { color: var(--text-soft); }
+html[data-theme="light"] .contact-card:hover,
+html[data-theme="light"] .board-card:hover,
+html[data-theme="light"] .admin-card:hover,
+html[data-theme="light"] .event-card:hover { box-shadow: 0 20px 44px rgba(11,30,48,.14), 0 0 0 1px rgba(10,165,171,.2); }
+html[data-theme="light"] .cc-icon-wrap { background: rgba(10,165,171,.08); }
+html[data-theme="light"] .who-card, html[data-theme="light"] .event-card, html[data-theme="light"] .contact-card,
+html[data-theme="light"] .board-card, html[data-theme="light"] .admin-card, html[data-theme="light"] .sponsor-card { box-shadow: 0 1px 2px rgba(11,30,48,.04); }
+
+/* Etkinlik kartı */
+html[data-theme="light"] .ev-thumb { background: linear-gradient(135deg, rgba(10,165,171,.12), rgba(10,165,171,.04)); }
+html[data-theme="light"] .ev-body,
+html[data-theme="light"] #events .events-track .ev-body,
+html[data-theme="light"] #activities-grid .ev-body { border-color: rgba(11,30,48,.14); }
+html[data-theme="light"] .ev-badge, html[data-theme="light"] .ev-cat-badge { background: rgba(10,165,171,.1); border-color: rgba(10,165,171,.25); }
+html[data-theme="light"] .ev-date-lbl { color: rgba(11,26,40,.5); }
+html[data-theme="light"] .ev-desc { color: rgba(11,26,40,.62); }
+html[data-theme="light"] .ev-date, html[data-theme="light"] .ev-loc { color: rgba(11,26,40,.62); }
+html[data-theme="light"] .no-events-msg { color: rgba(11,26,40,.4); }
+html[data-theme="light"] .ev-photo-count, html[data-theme="light"] .ev-gallery-more { color: #fff; }
+html[data-theme="light"] .ev-gallery, html[data-theme="light"] .modal-hero { background: linear-gradient(135deg,#dff1f6,#cfe7ef); }
+html[data-theme="light"] .mg-tile { background: #cfe7ef; }
+
+/* Etkinlik penceresi */
+html[data-theme="light"] #event-modal, html[data-theme="light"] #ev-modal, html[data-theme="light"] #sponsor-modal { background: rgba(11,30,48,.55); }
+html[data-theme="light"] .modal-box, html[data-theme="light"] .sponsor-modal-box { box-shadow: 0 50px 100px rgba(11,30,48,.35); border-color: rgba(10,165,171,.25); }
+html[data-theme="light"] .modal-x { background: rgba(255,255,255,.85); border-color: var(--bd); color: #0b1a28; }
+html[data-theme="light"] .modal-x:hover { background: rgba(239,68,68,.15); color: #b91c1c; }
+html[data-theme="light"] .modal-cat-badge { background: rgba(10,165,171,.1); border-color: rgba(10,165,171,.3); }
+html[data-theme="light"] .modal-status-badge.upcoming { background: rgba(22,163,74,.1); color: #166534; border-color: rgba(22,163,74,.3); }
+html[data-theme="light"] .modal-status-badge.past { background: rgba(11,26,40,.05); color: rgba(11,26,40,.55); border-color: var(--bd); }
+html[data-theme="light"] .modal-info-grid { background: rgba(11,26,40,.03); border-color: var(--bd); }
+html[data-theme="light"] .modal-info-label, html[data-theme="light"] .modal-desc-label { color: rgba(11,26,40,.5); }
+html[data-theme="light"] .modal-info-value { color: rgba(11,26,40,.85); }
+html[data-theme="light"] .modal-desc { color: rgba(11,26,40,.72); }
+html[data-theme="light"] .sponsor-modal-close { background: rgba(11,26,40,.06); color: rgba(11,26,40,.55); }
+
+/* Fotoğraf görüntüleyici koyu kalır (fotoğraflar için doğru zemin) */
+html[data-theme="light"] .kk-lb-close, html[data-theme="light"] .kk-lb-nav,
+html[data-theme="light"] .kk-lb-counter { color: #fff; }
+
+/* ── Açık mod: ince ayar (okunabilirlik ve sakin zemin) ── */
+html[data-theme="light"] body { background: #e9f2f6; }
+html[data-theme="light"] #hero {
+  background:
+    radial-gradient(60% 55% at 85% 38%, rgba(45,221,212,.16), transparent 70%),
+    radial-gradient(45% 45% at 5% 95%, rgba(125,190,235,.14), transparent 70%);
+}
+html[data-theme="light"] #particle-canvas, html[data-theme="light"] #ld-canvas { opacity: .45; }
+html[data-theme="light"] .blob { opacity: .55; }
+html[data-theme="light"] #nav { background: rgba(255,255,255,.82); }
+html[data-theme="light"] #nav.scrolled { background: rgba(255,255,255,.96) !important; }
+html[data-theme="light"] .nav-links a { color: #2f4757; }
+html[data-theme="light"] .nav-links a:hover, html[data-theme="light"] .nav-links a.active { color: #087a80; }
+html[data-theme="light"] .nav-game-btn { color: #066c71; background: rgba(8,122,128,.08); border-color: rgba(8,122,128,.35); }
+html[data-theme="light"] .hero-eyebrow, html[data-theme="light"] .page-eyebrow { color: #066c71; background: #fff; border-color: rgba(8,122,128,.3); }
+html[data-theme="light"] .htd-chip { background: #fff; border-color: rgba(8,122,128,.3); box-shadow: 0 10px 30px -14px rgba(8,122,128,.35); }
+html[data-theme="light"] .htd-chip-glow { opacity: .25; }
+html[data-theme="light"] .hero-sub, html[data-theme="light"] .page-subtitle { color: #34495a; }
+html[data-theme="light"] .hero-stats { background: #fff; border-color: rgba(11,38,52,.1); box-shadow: 0 10px 30px -18px rgba(11,38,52,.3); }
+html[data-theme="light"] .stat-lbl, html[data-theme="light"] .counter-lbl { color: #435a69; }
+html[data-theme="light"] .btn-outline { color: #0a2230; background: #fff; border-color: rgba(8,122,128,.35); }
+html[data-theme="light"] .btn-outline:hover { background: #effafa; }
+html[data-theme="light"] #who { background: #fff; }
+html[data-theme="light"] #events { background: #eef5f8; }
+html[data-theme="light"] #contact { background: #fff; }
+html[data-theme="light"] .who-card, html[data-theme="light"] .contact-card, html[data-theme="light"] .event-card { border-color: rgba(11,38,52,.1); }
+html[data-theme="light"] .ev-desc, html[data-theme="light"] .ev-date, html[data-theme="light"] .ev-loc { color: #3b5262; }
+html[data-theme="light"] .ev-date-lbl { color: #536a79; }
+html[data-theme="light"] .modal-desc { color: #2f4757; }
+html[data-theme="light"] footer { background: #e6eff4; }
+html[data-theme="light"] .footer-brand p, html[data-theme="light"] .footer-col a { color: #34495a; }
+html[data-theme="light"] .footer-bottom { color: #536a79; }
+html[data-theme="light"] .theme-toggle { color: #0a2230; background: #fff; }
+
+/* ── Açık mod: derinlik, gölge ve logo uyumu ── */
+html[data-theme="light"] {
+  --sh-s: 0 1px 2px rgba(10,40,55,.10), 0 4px 12px -4px rgba(10,40,55,.16);
+  --sh-m: 0 2px 4px rgba(10,40,55,.08), 0 14px 32px -10px rgba(10,40,55,.28);
+  --sh-l: 0 4px 8px rgba(10,40,55,.10), 0 30px 60px -20px rgba(10,40,55,.38);
+}
+/* Hero: logonun oturduğu yumuşak turkuaz zemin */
+html[data-theme="light"] #hero {
+  background:
+    radial-gradient(48% 62% at 80% 46%, rgba(45,221,212,.42), rgba(45,221,212,.12) 55%, transparent 76%),
+    radial-gradient(40% 45% at 4% 96%, rgba(110,175,225,.22), transparent 70%),
+    linear-gradient(180deg, #dcecf2 0%, #e4f0f5 60%, #e9f2f6 100%);
+}
+html[data-theme="light"] .logo-glow-bg { background: radial-gradient(circle, rgba(8,122,128,.28), transparent 66%); }
+html[data-theme="light"] .hero-logo-img {
+  box-shadow:
+    0 0 0 1px rgba(6,50,62,.35),
+    0 0 0 22px rgba(8,122,128,.07),
+    0 22px 38px -8px rgba(6,50,62,.45),
+    0 50px 90px -24px rgba(6,50,62,.55);
+}
+html[data-theme="light"] .orbit-1 { border-top-color: rgba(8,122,128,.75); border-right-color: rgba(8,122,128,.75); }
+html[data-theme="light"] .orbit-2 { border-bottom-color: rgba(8,122,128,.4); border-left-color: rgba(8,122,128,.4); }
+html[data-theme="light"] .orbit-3 { border-top-color: rgba(8,122,128,.2); border-left-color: rgba(8,122,128,.2); }
+
+/* Bölümler: bembeyaz yerine soğuk, birbirine geçen tonlar */
+html[data-theme="light"] #who { background: #f0f6f9; }
+html[data-theme="light"] #events { background: #e1edf2; }
+html[data-theme="light"] #contact { background: #f0f6f9; }
+html[data-theme="light"] footer { background: #d6e5ec; border-top-color: rgba(10,40,55,.12); }
+
+/* Menü */
+html[data-theme="light"] #nav { background: rgba(240,246,249,.86); border-bottom-color: rgba(10,40,55,.12); box-shadow: 0 2px 14px -6px rgba(10,40,55,.2); }
+html[data-theme="light"] #nav.scrolled { background: rgba(240,246,249,.97) !important; box-shadow: 0 8px 28px -10px rgba(10,40,55,.3); }
+html[data-theme="light"] .nav-logo img { box-shadow: 0 3px 10px -2px rgba(10,40,55,.4); border-color: rgba(10,40,55,.2); }
+html[data-theme="light"] .nav-game-btn { box-shadow: var(--sh-s); }
+html[data-theme="light"] .theme-toggle { box-shadow: var(--sh-s); border-color: rgba(10,40,55,.14); }
+
+/* Kartlar, butonlar, çipler: belirgin gölge + net kenar */
+html[data-theme="light"] .hero-stats,
+html[data-theme="light"] .htd-chip,
+html[data-theme="light"] .hero-eyebrow { box-shadow: var(--sh-m); border-color: rgba(10,40,55,.14); background: #fff; }
+html[data-theme="light"] .who-card,
+html[data-theme="light"] .contact-card,
+html[data-theme="light"] .event-card,
+html[data-theme="light"] .board-card,
+html[data-theme="light"] .admin-card,
+html[data-theme="light"] .sponsor-card { background: #fff; border-color: rgba(10,40,55,.12); box-shadow: var(--sh-s); }
+html[data-theme="light"] .who-card:hover,
+html[data-theme="light"] .contact-card:hover,
+html[data-theme="light"] .event-card:hover,
+html[data-theme="light"] .board-card:hover,
+html[data-theme="light"] .admin-card:hover { box-shadow: var(--sh-l); border-color: rgba(8,122,128,.45); }
+html[data-theme="light"] .btn-primary,
+html[data-theme="light"] .btn-events-page,
+html[data-theme="light"] .btn-sponsor-primary { box-shadow: 0 2px 4px rgba(8,90,96,.25), 0 12px 24px -8px rgba(8,122,128,.55); }
+html[data-theme="light"] .btn-outline { border-color: rgba(10,40,55,.2); box-shadow: var(--sh-s); }
+html[data-theme="light"] .btn-outline:hover { border-color: rgba(8,122,128,.55); box-shadow: var(--sh-m); }
+html[data-theme="light"] .modal-box, html[data-theme="light"] .sponsor-modal-box { box-shadow: var(--sh-l); }
+html[data-theme="light"] .cc-icon-wrap { background: #e3f3f4; border-color: rgba(8,122,128,.2); }
+
+
+/* ════ AÇIK MOD — alt sayfalar (hakkımızda, etkinlikler, ekip, iletişim, sponsorluk, gruplar) ════ */
+html[data-theme="light"] #intro,
+html[data-theme="light"] #sp-why,
+html[data-theme="light"] #sp-process,
+html[data-theme="light"] #events-page,
+html[data-theme="light"] #team,
+html[data-theme="light"] #contact-info,
+html[data-theme="light"] #groups,
+html[data-theme="light"] #activities { background:#f0f6f9 }
+html[data-theme="light"] #vision-mission,
+html[data-theme="light"] #sp-options,
+html[data-theme="light"] #sp-contact,
+html[data-theme="light"] #follow-cta,
+html[data-theme="light"] #contact-form-section,
+html[data-theme="light"] #faq { background:#e1edf2 }
+html[data-theme="light"] #intro,
+html[data-theme="light"] #sp-why,
+html[data-theme="light"] #sp-process,
+html[data-theme="light"] #sp-contact { background:#f0f6f9 }
+html[data-theme="light"] #activities { background:#f0f6f9 }
+html[data-theme="light"] #sp-contact { background:#f0f6f9 }
+html[data-theme="light"] #sp-options { background:#e1edf2 }
+html[data-theme="light"] #team::before,
+html[data-theme="light"] #contact-info::before,
+html[data-theme="light"] #contact-form-section::before,
+html[data-theme="light"] #groups::before { background:radial-gradient(ellipse,rgba(8,122,128,.07) 0%,transparent 65%) }
+html[data-theme="light"] .page-hero { background:radial-gradient(55% 90% at 85% 40%,rgba(45,221,212,.30),transparent 72%),linear-gradient(180deg,#dcecf2,#e4f0f5);border-bottom:1px solid rgba(10,40,55,.1) }
+html[data-theme="light"] .page-hero::before { background:radial-gradient(ellipse 60% 80% at 15% 50%,rgba(8,122,128,.06) 0%,transparent 65%) }
+html[data-theme="light"] .follow-top h3,
+html[data-theme="light"] .sp-contact-title { background-image:linear-gradient(135deg,#087a80 0%,#0a2230 50%,#087a80 100%) }
+html[data-theme="light"] .intro-text p,
+html[data-theme="light"] .vm-text,
+html[data-theme="light"] .sp-why-text,
+html[data-theme="light"] .ev-modal-desc,
+html[data-theme="light"] .modal-desc-text,
+html[data-theme="light"] .sp-option-card p,
+html[data-theme="light"] .form-note,
+html[data-theme="light"] .faq-a-inner,
+html[data-theme="light"] .fs-text,
+html[data-theme="light"] .board-dept,
+html[data-theme="light"] .admin-dept { color:#2f4757 }
+html[data-theme="light"] .activities-intro,
+html[data-theme="light"] .ac-desc,
+html[data-theme="light"] .activities-cta-text p,
+html[data-theme="light"] .follow-top p,
+html[data-theme="light"] .fc-desc,
+html[data-theme="light"] .sp-step p,
+html[data-theme="light"] .sp-contact-sub,
+html[data-theme="light"] .sp-cc-sub,
+html[data-theme="light"] .cc-sub,
+html[data-theme="light"] .form-bullets li,
+html[data-theme="light"] .form-response-time,
+html[data-theme="light"] .form-label,
+html[data-theme="light"] .form-consent,
+html[data-theme="light"] .adm-field label,
+html[data-theme="light"] .ac-loc,
+html[data-theme="light"] .board-ig,
+html[data-theme="light"] .admin-ig,
+html[data-theme="light"] .gc-desc { color:#3b5262 }
+html[data-theme="light"] .sp-why-text strong,
+html[data-theme="light"] .form-note strong,
+html[data-theme="light"] .faq-q-text,
+html[data-theme="light"] .ev-modal-info-value { color:#0a2230 }
+html[data-theme="light"] .ac-date-lbl,
+html[data-theme="light"] .ev-modal-info-label,
+html[data-theme="light"] .ev-modal-desc-label,
+html[data-theme="light"] .adm-panel-head p,
+html[data-theme="light"] .adm-auth-sub,
+html[data-theme="light"] .pwd-section-label,
+html[data-theme="light"] .faq-mgr-a,
+html[data-theme="light"] .faq-add-form-title,
+html[data-theme="light"] .adm-tab,
+html[data-theme="light"] .adm-close,
+html[data-theme="light"] .form-select-chevron,
+html[data-theme="light"] .cc-arrow,
+html[data-theme="light"] .faq-mgr-q { color:#536a79 }
+html[data-theme="light"] .no-events,
+html[data-theme="light"] .gr-empty { color:#6b8190 }
+html[data-theme="light"] .form-input::placeholder,
+html[data-theme="light"] .form-textarea::placeholder,
+html[data-theme="light"] .form-select.placeholder-active { color:#7a8f9c }
+html[data-theme="light"] .faq-chevron svg { stroke:rgba(10,40,55,.55) }
+html[data-theme="light"] .vm-card,
+html[data-theme="light"] .activity-card,
+html[data-theme="light"] .follow-channel,
+html[data-theme="light"] .contact-card-h,
+html[data-theme="light"] .form-right,
+html[data-theme="light"] .faq-item,
+html[data-theme="light"] .sp-option-card,
+html[data-theme="light"] .sp-cc,
+html[data-theme="light"] .group-card,
+html[data-theme="light"] .sp-why-item,
+html[data-theme="light"] .sp-stats-grid { background:#fff;border-color:rgba(10,40,55,.12);box-shadow:var(--sh-s) }
+html[data-theme="light"] .vm-card:hover,
+html[data-theme="light"] .activity-card:hover,
+html[data-theme="light"] .follow-channel:hover,
+html[data-theme="light"] .contact-card-h:hover,
+html[data-theme="light"] .sp-option-card:hover,
+html[data-theme="light"] .sp-cc:hover,
+html[data-theme="light"] .group-card:hover { box-shadow:var(--sh-l);border-color:rgba(8,122,128,.45) }
+html[data-theme="light"] .faq-item.open { border-color:rgba(8,122,128,.4);box-shadow:var(--sh-m) }
+html[data-theme="light"] .sp-why-item:hover { background:#f1fafa }
+html[data-theme="light"] .vm-icon,
+html[data-theme="light"] .sp-option-icon,
+html[data-theme="light"] .cc-icon,
+html[data-theme="light"] .sponsor-icon,
+html[data-theme="light"] .form-bullets li span.fb-icon,
+html[data-theme="light"] .sp-step-circle { background:#e3f3f4;border-color:rgba(8,122,128,.28);box-shadow:none }
+html[data-theme="light"] .ac-cat,
+html[data-theme="light"] .ev-modal-cat-badge,
+html[data-theme="light"] .board-role,
+html[data-theme="light"] .admin-role,
+html[data-theme="light"] .sp-step-tag,
+html[data-theme="light"] .btn-card-offer { background:rgba(8,122,128,.1);border-color:rgba(8,122,128,.3) }
+html[data-theme="light"] .ac-cover,
+html[data-theme="light"] .ev-modal-hero { background:linear-gradient(135deg,#dff1f6,#cfe7ef) }
+html[data-theme="light"] .board-dept,
+html[data-theme="light"] .admin-dept,
+html[data-theme="light"] .board-ig,
+html[data-theme="light"] .admin-ig,
+html[data-theme="light"] .faq-chevron,
+html[data-theme="light"] .adm-tabs,
+html[data-theme="light"] .faq-mgr-item,
+html[data-theme="light"] .faq-add-form { background:rgba(10,40,55,.04);border-color:rgba(10,40,55,.1) }
+html[data-theme="light"] .ev-section-divider-label.past { background:rgba(10,40,55,.05);color:#536a79 }
+html[data-theme="light"] .ev-section-divider-label.upcoming { background:rgba(8,122,128,.09);border-color:rgba(8,122,128,.3) }
+html[data-theme="light"] .btn-load-more { background:#fff;border-color:rgba(10,40,55,.2);box-shadow:var(--sh-s) }
+html[data-theme="light"] .btn-load-more:hover { background:#effafa;border-color:rgba(8,122,128,.5) }
+html[data-theme="light"] .gc-arrow { background:rgba(10,40,55,.05);border-color:rgba(10,40,55,.12) }
+html[data-theme="light"] .admin-frame { box-shadow:0 12px 24px -8px rgba(10,40,55,.4),0 4px 10px -4px rgba(10,40,55,.25) }
+html[data-theme="light"] .follow-channel.wa .fc-label,
+html[data-theme="light"] .follow-channel.wa .fc-name { color:#118a47 }
+html[data-theme="light"] .ev-modal-bg,
+html[data-theme="light"] .adm-panel-bg { background:rgba(11,30,48,.55) }
+html[data-theme="light"] .ev-modal,
+html[data-theme="light"] .adm-panel { background:#fff;border-color:rgba(8,122,128,.25);box-shadow:var(--sh-l) }
+html[data-theme="light"] .ev-modal-close,
+html[data-theme="light"] .modal-close-btn { background:rgba(255,255,255,.88);border-color:rgba(10,40,55,.14);color:#0a2230 }
+html[data-theme="light"] .ev-modal-close:hover,
+html[data-theme="light"] .modal-close-btn:hover { background:rgba(239,68,68,.15);color:#b91c1c }
+html[data-theme="light"] .ev-modal-status { background:rgba(10,40,55,.05);color:#536a79;border-color:rgba(10,40,55,.12) }
+html[data-theme="light"] .ev-modal-info-grid { background:rgba(10,40,55,.03);border-color:rgba(10,40,55,.1) }
+html[data-theme="light"] .form-input,
+html[data-theme="light"] .form-textarea,
+html[data-theme="light"] .form-select,
+html[data-theme="light"] .adm-input { background:#fff;border-color:rgba(10,40,55,.2);color:#0a2230;box-shadow:inset 0 1px 2px rgba(10,40,55,.06) }
+html[data-theme="light"] .form-input:focus,
+html[data-theme="light"] .form-textarea:focus,
+html[data-theme="light"] .form-select:focus,
+html[data-theme="light"] .adm-input:focus { border-color:#087a80;box-shadow:0 0 0 3px rgba(8,122,128,.15) }
+html[data-theme="light"] .form-select option { background:#fff;color:#0a2230 }
+html[data-theme="light"] .form-submit,
+html[data-theme="light"] .adm-btn { background:linear-gradient(135deg,#2DDDD4,#1BBAB2);color:#04222a;box-shadow:0 2px 4px rgba(8,90,96,.25),0 12px 24px -8px rgba(8,122,128,.5) }
+html[data-theme="light"] .contact-card-h:hover .cc-arrow { color:#04222a }
+html[data-theme="light"] .adm-btn-danger,
+html[data-theme="light"] .adm-err { color:#c62828 }
+html[data-theme="light"] .adm-btn-danger { background:rgba(198,40,40,.08);border-color:rgba(198,40,40,.3) }
+html[data-theme="light"] [style*="color:rgba(255,255,255"] { color:#3b5262 !important; }
+html[data-theme="light"] [style*="color:rgba(255,100,100"], html[data-theme="light"] [style*="color:rgba(239,68,68"] { color:#c62828 !important; }
+
+html[data-theme="light"] #sp-contact { background:#e1edf2; }
+
+/* ════ KESİNTİSİZ GEÇİŞ: bölümler arasında çizgi ve ton farkı yok ════ */
+:root { --footer-end: #05070a; }
+html[data-theme="light"] { --footer-end: #d6e5ec; }
+
+/* Tüm bölümler sayfanın zeminiyle aynı renk, çizgisiz */
+html[data-theme] body :is(
+  #who, #events, #contact, #intro, #vision-mission, #activities,
+  #events-page, #follow-cta, #team, #contact-info, #contact-form-section,
+  #faq, #sp-stats, #sp-why, #sp-options, #sp-process, #sp-contact, #groups
+) {
+  background: var(--black);
+  border-top: 0;
+  border-bottom: 0;
+}
+
+/* Sayfa başlığı (alt sayfalar), açık mod: alta doğru zemin rengine erir, çizgi yok */
+html[data-theme="light"] body .page-hero {
+  background:
+    radial-gradient(55% 70% at 85% 35%, rgba(45,221,212,.30), transparent 72%),
+    linear-gradient(180deg, #dcecf2 0%, var(--black) 100%);
+  border-bottom: 0;
+}
+
+/* Sayfa başlığındaki ızgara alta doğru kaybolsun, sert kenar bırakmasın */
+body .page-hero-grid {
+  -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
+          mask-image: linear-gradient(to bottom, #000 40%, transparent 100%);
+}
+
+/* Alt bilgi: üstte çizgi yok, zeminden yavaşça kendi tonuna geçer */
+html[data-theme] body footer {
+  border-top: 0;
+  background: linear-gradient(180deg, var(--black) 0, var(--footer-end) 140px, var(--footer-end) 100%);
+}
+
+/* ════ YASAL SAYFALAR (KVKK, gizlilik, çerez, kullanım şartları) ════ */
+
+/* Metin, başlıkla aynı sol çizgiden başlar; okuma alanı kart olur */
+body .legal-wrap {
+  box-sizing: content-box;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: clamp(20px, 3vw, 32px) var(--gutter, 32px) clamp(72px, 9vw, 120px);
+}
+body .legal-content {
+  max-width: 860px;
+  overflow-x: auto;
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 20px;
+  padding: clamp(24px, 4vw, 48px);
+  box-shadow: var(--sh-m, 0 18px 40px -20px rgba(0,0,0,.6));
+}
+@media (max-width: 768px) {
+  body .legal-wrap { margin: 0 auto !important; padding: 16px var(--gutter, 18px) 72px !important; }
+}
+
+/* Açık mod: yazılar, bağlantılar, tablo ve alıntı kutusu */
+html[data-theme="light"] .legal-content p,
+html[data-theme="light"] .legal-content li,
+html[data-theme="light"] .legal-content td { color: #2f4757; }
+html[data-theme="light"] .legal-content strong { color: #0a2230; }
+html[data-theme="light"] .legal-content em,
+html[data-theme="light"] .legal-updated { color: #536a79; }
+html[data-theme="light"] .legal-content a { color: #066c71; text-decoration-color: rgba(8,122,128,.4); }
+html[data-theme="light"] .legal-content a:hover { color: #0a2230; }
+html[data-theme="light"] .legal-content {
+  border-color: rgba(10,40,55,.12);
+  box-shadow: var(--sh-m);
+}
+html[data-theme="light"] .legal-content blockquote {
+  background: #eaf6f7;
+  border-left-color: #087a80;
+  box-shadow: 0 1px 2px rgba(10,40,55,.06);
+}
+html[data-theme="light"] .legal-content blockquote p { color: #1d3645; }
+html[data-theme="light"] .legal-content th { color: #066c71; background: #eef6f8; }
+html[data-theme="light"] .legal-content tr:hover td { background: #f4f9fb; }
+html[data-theme="light"] .legal-content hr { border-top-color: rgba(10,40,55,.12); }

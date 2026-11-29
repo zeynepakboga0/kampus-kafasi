@@ -87,7 +87,7 @@
         line-height: 1.5;
         box-shadow: 0 -8px 32px rgba(0,0,0,0.45);
         transform: translateY(100%);
-        transition: transform .4s ease;
+        transition: transform .4s ease, background-color .35s ease, color .35s ease, border-color .35s ease;
       }
       #kk-cookie-banner.kk-visible { transform: translateY(0); }
       #kk-cookie-inner {
@@ -137,6 +137,29 @@
       @media (max-width: 340px) {
         #kk-cookie-actions { flex-direction: column; }
       }
+      #kk-cookie-banner button:active { transform: scale(.97); }
+
+      /* Açık mod */
+      html[data-theme="light"] #kk-cookie-banner {
+        background: rgba(255,255,255,.96);
+        color: #1d3645;
+        border-top: 1px solid rgba(10,40,55,.12);
+        box-shadow: 0 -12px 40px -12px rgba(10,40,55,.28), 0 -2px 6px rgba(10,40,55,.06);
+        -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      }
+      html[data-theme="light"] #kk-cookie-banner a { color: #087a80; }
+      html[data-theme="light"] #kk-cookie-accept {
+        background: linear-gradient(135deg, #2dddd4, #1bbab2);
+        color: #04222a;
+        box-shadow: 0 2px 4px rgba(8,90,96,.25), 0 10px 22px -8px rgba(8,122,128,.55);
+      }
+      html[data-theme="light"] #kk-cookie-reject {
+        background: #fff;
+        color: #0a2230;
+        border: 1px solid rgba(10,40,55,.22) !important;
+        box-shadow: 0 1px 2px rgba(10,40,55,.10), 0 4px 12px -4px rgba(10,40,55,.16);
+      }
+      html[data-theme="light"] #kk-cookie-reject:hover { background: #effafa; border-color: rgba(8,122,128,.55) !important; }
     `;
     document.head.appendChild(style);
   }
