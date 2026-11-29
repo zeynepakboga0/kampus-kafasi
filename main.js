@@ -39,11 +39,26 @@ function veriBaslat() {
     // varsayılan (17000/50/4) sayıları kullan.
     const c = window._kkCounters || {};
     startCounters(c.members || 17000, c.events || 50, c.years || 4);
+        setTimeout(heroFlash, 1100);   // loader kaybolma animasyonu (1 sn) bittikten sonra
   }
 
-window.addEventListener('load', () => {
-  setTimeout(hideLoader, 1300);
-});
+  // Loader 3 şart birden sağlanınca kapanır: sayfa yüklendi + minimum süre doldu + Firebase verisi geldi.
+  // Veri 5 sn içinde gelmezse yine de açılır.
+  let _pageLoaded = false, _minWaitDone = false, _loaderHidden = false;
+  let _dataReady = !!window._kkDataReady || !document.querySelector('script[src*="kk-data.js"]');
+
+  function tryHideLoader() {
+    if (_loaderHidden || !(_pageLoaded && _minWaitDone && _dataReady)) return;
+    _loaderHidden = true;
+    hideLoader();
+  }
+  window.kkMarkDataReady = () => { _dataReady = true; tryHideLoader(); };
+
+  window.addEventListener('load', () => {
+    _pageLoaded = true;
+    setTimeout(() => { _minWaitDone = true; tryHideLoader(); }, 1300);  // minimum süre
+    setTimeout(() => { _dataReady = true;   tryHideLoader(); }, 5000);  // en fazla bekleme
+  });
 })();
 
 // ── SAYAÇLAR: loader bittikten 5sn sonra 0'dan başlayarak artar ──
@@ -152,7 +167,11 @@ document.querySelectorAll('.who-card,.contact-card,.sponsor-card').forEach(card=
   card.addEventListener('mouseleave',()=>{card.style.background='';});
 });
 
-// ── HERO BAŞLIK FLASH ──
-window.addEventListener('load',()=>{
-  setTimeout(()=>{const t=document.getElementById('hero-title-el');if(!t)return;t.style.transition='filter .3s';t.style.filter='brightness(1.5) drop-shadow(0 0 28px rgba(45,221,212,.7))';setTimeout(()=>{t.style.filter='';},500);},2300);
-});
+// ── HERO BAŞLIK FLASH (loader kapandıktan sonra çağrılır) ──
+function heroFlash() {
+  const t = document.getElementById('hero-title-el');
+  if (!t) return;
+  t.style.transition = 'filter .3s';
+  t.style.filter = 'brightness(1.5) drop-shadow(0 0 28px rgba(45,221,212,.7))';
+  setTimeout(() => { t.style.filter = ''; }, 500);
+}

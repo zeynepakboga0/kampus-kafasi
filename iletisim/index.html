@@ -110,6 +110,22 @@
 .form-consent{margin-top:16px;text-align:center;font-size:.78rem;color:rgba(255,255,255,.35);line-height:1.6}
 .form-consent a{color:var(--cl);text-decoration:none;font-weight:600}
 .form-consent a:hover{text-decoration:underline}
+.form-check{position:relative;display:flex;align-items:flex-start;gap:12px;margin:6px 0 14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.form-check input{position:absolute;opacity:0;width:20px;height:20px;margin:0;cursor:pointer}
+.form-check-box{flex:0 0 20px;width:20px;height:20px;margin-top:1px;border-radius:6px;border:1.5px solid rgba(128,150,165,.6);background:rgba(128,150,165,.08);display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s,box-shadow .2s,transform .12s}
+.form-check-box svg{width:12px;height:12px;stroke:#04222a;stroke-width:3.2;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:30;stroke-dashoffset:30;transition:stroke-dashoffset .25s ease .05s}
+.form-check:hover .form-check-box{border-color:var(--cl)}
+.form-check:active .form-check-box{transform:scale(.92)}
+.form-check input:checked+.form-check-box{background:linear-gradient(135deg,#2dddd4,#1bbab2);border-color:transparent;box-shadow:0 2px 8px rgba(27,186,178,.4)}
+.form-check input:checked+.form-check-box svg{stroke-dashoffset:0}
+.form-check input:focus-visible+.form-check-box{box-shadow:0 0 0 3px rgba(45,221,212,.4)}
+.form-check-text{font-size:.84rem;line-height:1.55;color:var(--muted,#8aa0ae)}
+.form-check-text a{color:var(--cl);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.form-check-text .req{color:rgba(255,100,100,.8)}
+.form-check.error .form-check-box{border-color:#e5484d;box-shadow:0 0 0 3px rgba(229,72,77,.18)}
+.form-check-err{margin:-6px 0 14px 32px;font-size:.8rem;color:#e5484d;line-height:1.4}
+.form-check-err[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.form-check-box,.form-check-box svg{transition:none}}
 .form-submit{background:linear-gradient(135deg,var(--cl),var(--cd));border:none;color:var(--black);border-radius:100px;padding:13px 28px;font-weight:700;font-size:.9rem;cursor:pointer;font-family:'Outfit',sans-serif;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity .2s,transform .2s,box-shadow .2s;box-shadow:0 6px 22px rgba(45,216,240,.22)}
 .form-submit:hover{opacity:.9;transform:translateY(-2px);box-shadow:0 10px 30px rgba(45,216,240,.35)}
 .form-submit svg{transition:transform .2s}
@@ -352,11 +368,16 @@ footer{background:rgba(7,9,11,.95);border-top:1px solid var(--bd);padding:60px 3
               <label class="form-label">Mesajınız <span style="color:rgba(255,100,100,.7)">*</span></label>
               <textarea class="form-textarea" id="f-message" placeholder="Mesajınızı buraya yazın..." style="flex:1;min-height:130px"></textarea>
             </div>
+            <label class="form-check" id="f-consent-wrap" for="f-consent">
+              <input type="checkbox" id="f-consent" aria-describedby="f-consent-err">
+              <span class="form-check-box" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline points="4 12.5 10 18.5 20 6.5"/></svg></span>
+              <span class="form-check-text"><a href="../gizlilik-politikasi/" target="_blank" rel="noopener noreferrer">Gizlilik Politikası</a>'nı okudum ve kabul ediyorum. <span class="req">*</span></span>
+            </label>
+            <p class="form-check-err" id="f-consent-err" role="alert" hidden>Formu göndermek için Gizlilik Politikası'nı onaylamanız gerekiyor.</p>
             <button class="form-submit" onclick="submitForm()">
               Gönder
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             </button>
-            <p class="form-consent">Formu göndererek <a href="../gizlilik-politikasi/">Gizlilik Politikası</a>'nı kabul etmiş olursunuz.</p>
           </div>
         </div>
         <div class="form-success" id="form-success">
@@ -378,6 +399,20 @@ footer{background:rgba(7,9,11,.95);border-top:1px solid var(--bd);padding:60px 3
       <span class="section-lbl">Sık Sorulan Sorular</span>
       <h2 class="section-h" style="color:var(--white)">Aklına Takılanlar</h2>
       <p style="margin-top:8px;font-size:.9rem;color:rgba(255,255,255,.38);max-width:480px;line-height:1.75">Sıkça sorulan soruları derledik. Aradığını bulamazsan bize doğrudan ulaşabilirsin.</p>
+      <div class="faq-side">
+        <div class="faq-stats">
+          <div class="faq-stat"><strong>17.000+</strong><span>Topluluk üyesi</span></div>
+          <div class="faq-stat"><strong>50+</strong><span>Düzenlenen etkinlik</span></div>
+        </div>
+        <div class="faq-steps">
+          <div class="faq-steps-h">3 adımda katıl</div>
+          <ol>
+            <li><span class="faq-step-n">1</span><div><b>WhatsApp grubuna katıl</b><small>Topluluğun içine girmenin en hızlı yolu. <a href="#" id="faq-wa" target="_blank" rel="noopener noreferrer">Gruba git</a></small></div></li>
+            <li><span class="faq-step-n">2</span><div><b>Instagram'ı takip et</b><small>Etkinlik ve haberler orada da paylaşılıyor.</small></div></li>
+            <li><span class="faq-step-n">3</span><div><b>Bildirimleri açık tut</b><small>Yeni bir şey olduğunda ilk sen öğren.</small></div></li>
+          </ol>
+        </div>
+      </div>
     </div>
     <div class="faq-list reveal" id="faq-list">
       <!-- JS tarafından doldurulur -->
@@ -490,6 +525,8 @@ function renderContactCards() {
 
   const dwa = document.getElementById('drawer-wa');
   if (dwa) dwa.href = waUrl;
+  const faqWa = document.getElementById('faq-wa');
+  if (faqWa) faqWa.href = waUrl;
   const fwa = document.getElementById('footer-wa');
   if (fwa) fwa.href = waUrl;
 }
@@ -578,6 +615,16 @@ function submitForm() {
     setTimeout(() => { emailEl.style.borderColor = ''; emailEl.style.boxShadow = ''; }, 2500);
   }
 
+  const consentEl   = document.getElementById('f-consent');
+  const consentWrap = document.getElementById('f-consent-wrap');
+  const consentErr  = document.getElementById('f-consent-err');
+  if (!consentEl.checked) {
+    hasError = true;
+    consentWrap.classList.add('error');
+    consentErr.hidden = false;
+    if (!required.some(r => !r.val)) consentEl.focus();
+  }
+
   if (hasError) return;
 
   const body = new URLSearchParams();
@@ -598,7 +645,16 @@ function submitForm() {
   document.getElementById('form-success').classList.add('show');
 }
 
+document.getElementById('f-consent').addEventListener('change', function () {
+  if (this.checked) {
+    document.getElementById('f-consent-wrap').classList.remove('error');
+    document.getElementById('f-consent-err').hidden = true;
+  }
+});
+
 function resetForm() {
+  const consent = document.getElementById('f-consent');
+  if (consent) consent.checked = false;
   ['f-name','f-email','f-phone','f-subject','f-message'].forEach(id => {
     const el = document.getElementById(id);
     if (el) el.value = '';

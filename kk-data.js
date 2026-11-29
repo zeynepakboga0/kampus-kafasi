@@ -350,4 +350,7 @@ import { doc, getDoc, collection, getDocs } from "https://www.gstatic.com/fireba
   //    tekrar yazmış olsa bile, en son burada tekrar /gruplar/ sayfasına döndür.
   fixWaLinks();
 
+    // Tüm veri çekildi ve metinler uygulandı: loader kapanabilir
+  window._kkDataReady = true;
+  if (window.kkMarkDataReady) window.kkMarkDataReady();
 })();

@@ -1746,7 +1746,8 @@ body .legal-wrap {
   padding: clamp(20px, 3vw, 32px) var(--gutter, 32px) clamp(72px, 9vw, 120px);
 }
 body .legal-content {
-  max-width: 860px;
+  max-width: 920px;
+  margin: 0 auto;
   overflow-x: auto;
   background: var(--card);
   border: 1px solid var(--bd);
@@ -1780,3 +1781,75 @@ html[data-theme="light"] .legal-content blockquote p { color: #1d3645; }
 html[data-theme="light"] .legal-content th { color: #066c71; background: #eef6f8; }
 html[data-theme="light"] .legal-content tr:hover td { background: #f4f9fb; }
 html[data-theme="light"] .legal-content hr { border-top-color: rgba(10,40,55,.12); }
+
+/* Yasal sayfalarda başlık, ortalanmış kartın sol kenarıyla aynı hizadan başlasın */
+body:has(.legal-wrap) .page-hero-inner {
+  max-width: 920px;
+}
+
+
+/* ════ SSS: iki sütun (solda başlık, sağda sorular) ════ */
+body #faq .section-wrap {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(0, 1.7fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+body #faq .section-wrap > .reveal:first-child {
+  position: sticky;
+  top: 100px;
+}
+body #faq .faq-list {
+  margin-top: 0;
+  max-width: none;
+}
+body #faq .section-wrap p { max-width: 380px; }
+
+/* Tablet ve telefon: tek sütun, başlık üstte */
+@media (max-width: 900px) {
+  body #faq .section-wrap { grid-template-columns: 1fr; gap: 28px; }
+  body #faq .section-wrap > .reveal:first-child { position: static; }
+  body #faq .section-wrap p { max-width: 480px; }
+}
+
+/* ════ SSS sol kolon: istatistik + "3 adımda katıl" ════ */
+.faq-side { margin-top: 28px; max-width: 460px; display: flex; flex-direction: column; gap: 14px; }
+.faq-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.faq-stat {
+  background: var(--card); border: 1px solid var(--bd); border-radius: 14px;
+  padding: 14px 16px; display: flex; flex-direction: column; gap: 2px;
+}
+.faq-stat strong { font-size: 1.15rem; font-weight: 800; color: var(--cl); line-height: 1.2; }
+.faq-stat span { font-size: .74rem; color: var(--muted); line-height: 1.4; }
+.faq-steps {
+  background: var(--card); border: 1px solid var(--bd); border-radius: 16px; padding: 18px 18px 8px;
+}
+.faq-steps-h { font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--cl); margin-bottom: 14px; }
+.faq-steps ol { list-style: none; display: flex; flex-direction: column; }
+.faq-steps li { display: flex; gap: 12px; align-items: flex-start; padding-bottom: 16px; position: relative; }
+.faq-steps li:not(:last-child)::before {
+  content: ''; position: absolute; left: 13px; top: 30px; bottom: 2px; width: 1.5px; background: var(--bd);
+}
+.faq-step-n {
+  width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  font-size: .78rem; font-weight: 800; color: var(--cl); background: var(--cg); border: 1px solid rgba(45,216,240,.25);
+}
+.faq-steps li b { display: block; font-size: .88rem; font-weight: 700; color: var(--white); line-height: 1.35; }
+.faq-steps li small { display: block; margin-top: 2px; font-size: .78rem; color: var(--muted); line-height: 1.55; }
+.faq-steps li small a { color: var(--cl); font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+html[data-theme="light"] .faq-stat,
+html[data-theme="light"] .faq-steps { background: #fff; border-color: rgba(10,40,55,.12); box-shadow: var(--sh-s); }
+html[data-theme="light"] .faq-step-n { border-color: rgba(8,122,128,.3); }
+@media (max-width: 900px) { .faq-side { max-width: 480px; } }
+
+/* ════ AÇIK MOD: hero ızgarası ════
+   Açık modda neredeyse görünmüyordu. Koyu turkuazla belirginleştirildi ve
+   kenarlara doğru eriyor. Sadece hero'da; aşağıdaki bölümler düz kalır. */
+html[data-theme="light"] .hero-grid-bg {
+  opacity: .09;
+  background-image:
+    linear-gradient(rgba(8,122,128,1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(8,122,128,1) 1px, transparent 1px);
+  -webkit-mask-image: radial-gradient(75% 80% at 50% 45%, #000 20%, transparent 100%);
+          mask-image: radial-gradient(75% 80% at 50% 45%, #000 20%, transparent 100%);
+}
