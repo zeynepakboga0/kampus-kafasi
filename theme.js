@@ -4,7 +4,7 @@
 (function () {
   var KEY = 'kk-theme', root = document.documentElement, t = null;
   try { t = localStorage.getItem(KEY); } catch (e) {}
-  if (t !== 'light' && t !== 'dark') t = 'dark';
+  if (t !== 'light' && t !== 'dark') t = 'light';
 
   function apply(mode) {
     root.setAttribute('data-theme', mode);

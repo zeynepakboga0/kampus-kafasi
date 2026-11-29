@@ -42,7 +42,7 @@ function veriBaslat() {
   }
 
 window.addEventListener('load', () => {
-  setTimeout(hideLoader, 1900);
+  setTimeout(hideLoader, 1300);
 });
 })();
 
@@ -154,5 +154,5 @@ document.querySelectorAll('.who-card,.contact-card,.sponsor-card').forEach(card=
 
 // ── HERO BAŞLIK FLASH ──
 window.addEventListener('load',()=>{
-  setTimeout(()=>{const t=document.getElementById('hero-title-el');if(!t)return;t.style.transition='filter .3s';t.style.filter='brightness(1.5) drop-shadow(0 0 28px rgba(45,221,212,.7))';setTimeout(()=>{t.style.filter='';},500);},2600);
+  setTimeout(()=>{const t=document.getElementById('hero-title-el');if(!t)return;t.style.transition='filter .3s';t.style.filter='brightness(1.5) drop-shadow(0 0 28px rgba(45,221,212,.7))';setTimeout(()=>{t.style.filter='';},500);},2300);
 });
