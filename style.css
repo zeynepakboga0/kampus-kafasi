@@ -1369,7 +1369,6 @@ html[data-theme="light"] .mn-link { color: rgba(11,26,40,.55); }
 html[data-theme="light"] .btn-primary,
 html[data-theme="light"] .btn-events-page,
 html[data-theme="light"] .btn-sponsor-primary { background: linear-gradient(135deg,#2DDDD4,#1BBAB2); color: #04222a; box-shadow: 0 6px 22px rgba(10,165,171,.28); }
-html[data-theme="light"] .drawer-ig,
 html[data-theme="light"] .board-avatar,
 html[data-theme="light"] .admin-avatar { color: #04222a; }
 html[data-theme="light"] .btn-outline { border-color: rgba(10,165,171,.45); }
@@ -1852,4 +1851,15 @@ html[data-theme="light"] .hero-grid-bg {
     linear-gradient(90deg, rgba(8,122,128,1) 1px, transparent 1px);
   -webkit-mask-image: radial-gradient(75% 80% at 50% 45%, #000 20%, transparent 100%);
           mask-image: radial-gradient(75% 80% at 50% 45%, #000 20%, transparent 100%);
+}
+
+/* Açık mod: drawer butonları */
+html[data-theme="light"] .drawer-ig {
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(8,122,128,.25);
+}
+html[data-theme="light"] #drawer-wa {
+  background: linear-gradient(135deg, #1faa57, #118a47) !important;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(17,138,71,.28);
 }

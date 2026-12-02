@@ -1435,7 +1435,7 @@ img { max-width: 100%; display: block; }
     </div>
     <div class="fg"><label>Başlık <span class="req">*</span></label><input id="opt-title" type="text" placeholder="Etkinlik Sponsorluğu"></div>
     <div class="fg"><label>Açıklama</label><textarea id="opt-desc" rows="3" placeholder="Bu iş birliği seçeneği hakkında kısa bilgi…"></textarea></div>
-    <div class="fg"><label>Teklif E-postası</label><input id="opt-email" type="email" placeholder="iletisim@kampuskafasi.com"></div>
+    <div class="fg"><label>Teklif E-postası</label><input id="opt-email" type="email" placeholder="info@kampuskafasi.com"></div>
     <div class="modal-foot">
       <button class="btn btn-ghost" onclick="closeOptionModal()">İptal</button>
       <button class="btn btn-p" onclick="saveOption()">Kaydet</button>
@@ -2390,11 +2390,11 @@ window.deleteOption = async function(id) {
 
 window.importOptionDefaults = async function() {
   const defaults = [
-    { ico:'activity', title:'Etkinlik Sponsorluğu', email:'iletisim@kampuskafasi.com',
+    { ico:'activity', title:'Etkinlik Sponsorluğu', email:'info@kampuskafasi.com',
       desc:'Düzenlediğimiz kampüs etkinliklerinde markanızı ön plana çıkarın. Logo yerleşimi, afiş ve stant alanı, sahne tanıtımı ve öğrencilerle birebir etkileşim fırsatı sunar. Etkinlik öncesi ve sonrası sosyal medya paylaşımlarıyla görünürlüğünüz katlanır.' },
-    { ico:'instagram', title:'Sosyal Medya İş Birliği', email:'iletisim@kampuskafasi.com',
+    { ico:'instagram', title:'Sosyal Medya İş Birliği', email:'info@kampuskafasi.com',
       desc:'Instagram sayfamız ve 17.000+ üyeli WhatsApp ağımızda markanızı tanıtın. Organik içerik üretimi, story ve reels paylaşımları ile geniş öğrenci kitlesine özgün ve etkili bir şekilde ulaşın.' },
-    { ico:'users', title:'Kampüs Tanıtımı', email:'iletisim@kampuskafasi.com',
+    { ico:'users', title:'Kampüs Tanıtımı', email:'info@kampuskafasi.com',
       desc:'Ürün veya hizmetinizi doğrudan hedef kitlenize duyurun. WhatsApp gruplarımız üzerinden anlık erişim, üniversite ortamında marka bilinirliği ve öğrenci geri bildirimiyle organik büyüme sağlayın.' },
   ];
   const snap = await getDocs(collection(db, 'kk_sp_options'));
