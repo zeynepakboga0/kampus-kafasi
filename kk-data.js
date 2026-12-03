@@ -174,54 +174,62 @@ import { doc, getDoc, collection, getDocs } from "https://www.gstatic.com/fireba
     return parseInt(parts[2]) + ' ' + months[parseInt(parts[1]) - 1] + ' ' + parts[0];
   }
 
-  // ── Sayaçları ayrı bir try/catch içinde çek ──
-  // Bu adım hata verse bile (izin hatası, doküman yok, ağ hatası vb.)
-  // sayaçlar varsayılan değerlerle (17000 / 50 / 4) yine de başlasın.
-  try {
-    const cntSnap = await getDoc(doc(db, "ayarlar", "kk_counters"));
-    if (cntSnap.exists()) cnt = cntSnap.data();
-  } catch (error) {
-    console.error("Sayaç verisi çekilirken hata oluştu, varsayılan değerler kullanılacak: ", error);
+    // ── VERİYİ PARALEL ÇEK + ÖNBELLEKLE ──
+  const CACHE_KEY = 'kk-cache-v1:' + page;
+  const toList = s => { const a = []; s.forEach(d => a.push({ id: d.id, ...d.data() })); return a; };
+  const byOrder = (a, b) => (a.order || 99) - (b.order || 99);
+
+  async function fetchAll() {
+    const isEkip = page === 'ekip.html';
+    const isGruplar = page === 'gruplar.html';
+    try {
+      const [c, s, m, ekip, ev, gr] = await Promise.all([
+        getDoc(doc(db, "ayarlar", "kk_counters")).catch(() => null),
+        getDoc(doc(db, "ayarlar", "kk_sett")).catch(() => null),
+        getDoc(doc(db, "ayarlar", "kk_metin_v1")).catch(() => null),
+        isEkip ? getDocs(collection(db, "kk_team_board")).catch(() => null) : null,
+        getDocs(collection(db, "kk_events")).catch(() => null),
+        isGruplar ? getDocs(collection(db, "kk_wa_groups")).catch(() => null) : null
+      ]);
+      return {
+        cnt:    c && c.exists() ? c.data() : null,
+        sett:   s && s.exists() ? s.data() : null,
+        metin:  m && m.exists() ? m.data() : null,
+        ekip:   ekip ? toList(ekip) : null,
+        events: ev ? toList(ev) : null,
+        groups: gr ? toList(gr) : null
+      };
+    } catch (error) {
+      console.error("Firebase'den veri çekilirken hata oluştu: ", error);
+      return null;
+    }
   }
-  // Sayaç verisini her sayfada hazırla; kullanıp kullanmamaya o sayfanın kendi kodu karar verir
+
+  function kullan(d) {
+    if (d.cnt) cnt = d.cnt;
+    if (d.sett) sett = d.sett;
+    if (d.metin) metin = d.metin;
+    if (d.ekip) { ekipData = d.ekip.sort(byOrder); if (!ekipData.length) ekipData = null; }
+    if (d.events) eventsList = d.events;
+    if (d.groups) groupsList = d.groups.sort(byOrder);
+  }
+
+  let veri = null;
+  try { veri = JSON.parse(localStorage.getItem(CACHE_KEY)); } catch (e) {}
+
+  const tazele = async () => {
+    const yeni = await fetchAll();
+    if (yeni && (yeni.metin || yeni.sett)) {
+      try { localStorage.setItem(CACHE_KEY, JSON.stringify(yeni)); } catch (e) {}
+    }
+    return yeni;
+  };
+
+  if (veri) { tazele(); }            // önbellek var: anında kullan, arkada güncelle
+  else { veri = await tazele(); }    // ilk ziyaret: bir kez bekle
+
+  if (veri) kullan(veri);
   applyCounters();
-
-  // ── Diğer tüm veriler ayrı bir try/catch içinde ──
-  try {
-    // Ayarları çek
-    const settSnap = await getDoc(doc(db, "ayarlar", "kk_sett"));
-    if (settSnap.exists()) sett = settSnap.data();
-
-    // Metinleri çek
-    const metinSnap = await getDoc(doc(db, "ayarlar", "kk_metin_v1"));
-    if (metinSnap.exists()) metin = metinSnap.data();
-
-    // Sponsorluk verilerini çek
-    const spSnap = await getDoc(doc(db, "ayarlar", "kk_sponsorluk_v1"));
-    if (spSnap.exists()) spData = spSnap.data();
-
-    // Ekip verilerini çek (admin board koleksiyonundan)
-    const ekipSnap = await getDocs(collection(db, "kk_team_board"));
-    ekipData = [];
-    ekipSnap.forEach(d => ekipData.push({ id: d.id, ...d.data() }));
-    ekipData.sort((a, b) => (a.order || 99) - (b.order || 99));
-    if (ekipData.length === 0) ekipData = null;
-
-    // Etkinlikler listesini çek (Koleksiyondan)
-    const querySnapshot = await getDocs(collection(db, "kk_events"));
-    querySnapshot.forEach((doc) => {
-      eventsList.push({ id: doc.id, ...doc.data() });
-    });
-
-    // WhatsApp gruplarını çek (Koleksiyondan)
-    const gruplarSnap = await getDocs(collection(db, "kk_wa_groups"));
-    gruplarSnap.forEach((doc) => {
-      groupsList.push({ id: doc.id, ...doc.data() });
-    });
-    groupsList.sort((a, b) => (a.order || 99) - (b.order || 99));
-  } catch (error) {
-    console.error("Firebase'den veri çekilirken hata oluştu: ", error);
-  }
 
   /* ── 1. GLOBAL: WA / Email / Instagram linklerini uygula ── */
  if (sett.ig) {
